@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% block title %}Регистрация — StudyLink{% endblock %}
+
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+    body {
+        background: repeating-linear-gradient(
+            90deg,
+            #AD9F78 0px,
+            #AD9F78 45px,
+            #C4DADF 45px,
+            #C4DADF 70px
+        ) !important;
+    }
+    
+    @font-face {
+        font-family: 'Jost';
+        src: url('/static/fonts/Jost.ttf') format('truetype');
+        font-weight: 300;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Snell Roundhand';
+        src: url('/static/fonts/snellroundhand_bold.ttf') format('truetype');
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    .header-logo {
+        font-family: 'Snell Roundhand', cursive, sans-serif !important;
+        font-size: 3rem;
+        color: #801906;
+        text-decoration: none;
+        font-weight: 700 !important; /* Важно: должно совпадать с @font-face */
+    }
+
+    .header-nav {
+        display: flex;
+        gap: 30px;
+        align-items: center;
+    }
+
+    .header-nav a {
+        font-family: 'Jost', serif;
+        font-size: 1.5rem;
+        color: #3a2a22;
+        text-decoration: none;
+    }
+    /* Плашка на всю ширину */
+    .custom-header {
+        background-color: #FFECCE;
+        width: 100vw; 
+        height: 5vw;
+        margin-left: calc(-50vw + 50%); /* Центрируем, если есть родительский контейнер */
+        padding: 15px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-sizing: border-box;
+        position: relative;
+        z-index: 1000;
+    }
+
+    .custom-header::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -10px;
+        width: 100%;
+        height: 10px;
+
+        background-image: repeating-linear-gradient(
+            90deg,
+            #8C3524 0px,
+            #8C3524 12px,
+            #C4DADF 10px,
+            #C4DADF 33px,
+            #8C3524 33px,
+            #8C3524 45px,
+            transparent 45px,
+            transparent 70px
+        );
+        background-size: 70px 10px;
+        background-position: 7px 0;  
+        background-repeat: repeat-x;
+    }
+    .header-nav {
+        display: flex;
+        gap: 30px;
+        align-items: center;
+    }
+
+    .header-nav a {
+        font-family: 'Jost', serif;
+        font-size: 1.5rem;
+        color: #3a2a22;
+        text-decoration: none;
+    }
+
+    .header-icons {
+        display: flex;
+        gap: 15px;
+        font-size: 1.2rem;
+        color: #3a2a22;
+    }
+
+    .navbar { display: none !important; }
+
+    .register-wrap {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1rem;
+    }
+    .register-card {
+        width: 100%;
+        max-width: 420px;
+        background: #f7f1e4;
+        border-radius: 6px;
+        padding: 2.5rem 2rem 2rem;
+    }
+    .register-title {
+        text-align: center;
+        font-family: 'Jost', serif;
+        font-size: 3rem;
+        color: #3a2a22;
+        margin-bottom: 2rem;
+    }
+    .register-card label { display: none; }
+    .register-card .form-control,
+    .register-card .form-select {
+        background: transparent;
+        border: none;
+        border-bottom: 1.5px solid #3a2a22;
+        border-radius: 0;
+        box-shadow: none !important;
+        padding-left: 0;
+        margin-bottom: 1.4rem;
+        color: #3a2a22;
+    }
+    .register-btn {
+        display: block;
+        width: fit-content;
+        margin: 1.5rem auto 0;
+        background: transparent;
+        border: 1.5px solid #3a2a22;
+        border-radius: 999px;
+        padding: 0.45rem 1.6rem;
+        color: #3a2a22;
+        cursor: pointer;
+    }
+    .register-btn:hover {
+        background: #3a2a22;
+        color: #f7f1e4;
+    }
+    .register-footer {
+        text-align: center;
+        margin-top: 1.2rem;
+        font-size: 0.9rem;
+        color: #5a4a40;
+    }
+    .register-footer a { color: #3a2a22; text-decoration: underline; }
+</style>
+
+<header class="custom-header">
+    <a href="/" class="header-logo">StudyLink</a>
+    <nav class="header-nav">
+        <a href="/">главная</a>
+        <a href="/login">вход</a>
+    </nav>
+</header>
+
+<div class="register-wrap">
+    <div class="register-card">
+        <div class="register-title">Регистрация</div>
+        <form method="post" action="/register">
+            <input type="text" name="full_name" class="form-control" placeholder="имя" required>
+            <input type="email" name="email" class="form-control" placeholder="email" required>
+            <input type="password" name="password" class="form-control" placeholder="пароль" required minlength="6">
+            <select name="role" class="form-select" required>
+                <option value="student">ученик</option>
+                <option value="tutor">репетитор</option>
+            </select>
+            <button type="submit" class="register-btn">создать аккаунт</button>
+        </form>
+        <div class="register-footer">
+            Уже есть аккаунт? <a href="/login">войти</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

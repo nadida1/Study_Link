@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Tutor Platform{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+    :root {
+        --brown: #6b3e2e;
+        --cream: #f7f1e8;
+        --sand: #f3e6d8;
+        --orange: #e87a3a;
+        --orange-dark: #d46528;
+        --text: #3a2a22;
+        --muted: #7a6558;
+        --card: #fffdf9;
+        --border: #e8d9c8;
+    }
+
+    body {
+        background-color: #DFEAED;
+        color: var(--text);
+        font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    @font-face {
+        font-family: 'Jost';
+        src: url('/static/fonts/Jost.ttf') format('truetype');
+        font-weight: 300;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Snell Roundhand';
+        src: url('/static/fonts/snellroundhand_bold.ttf') format('truetype');
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+    }
+    .navbar {
+        background-color: #523726 !important;
+        border-bottom: 4px solid #5a3225;
+        padding-top: 5px !important;  
+        padding-bottom: 5px !important; 
+    }
+
+    .navbar-brand {
+        font-family: 'Snell Roundhand', cursive, sans-serif !important;
+        font-size: 2.5rem;
+        color: #FFF8E6;
+        text-decoration: none;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+    }
+
+    /* Цвет логотипа при наведении */
+    .navbar-brand:hover {
+        color: #C4DADF !important; 
+    }
+
+    .btn-primary {
+        background-color: #801906;
+        border-color: #6E1707;
+        border-radius: 999px;
+        padding: 0.55rem 1.3rem;
+        font-weight: 600;
+    }
+
+    .btn-primary:hover {
+        background-color: #6E1707;
+        border-color: #6E1707;
+    }
+
+    .btn-outline-light,
+    .btn-outline-secondary,
+    .btn-outline-primary,
+    .btn-outline-success {
+        border-radius: 999px;
+    }
+
+    .btn-success {
+        background-color: #5a9e6f;
+        border-color: #5a9e6f;
+        border-radius: 999px;
+    }
+
+    /* Общие стили для кнопок в шапке */
+    .navbar .btn {
+        padding: 0.5rem 1.5rem !important; 
+        font-size: 0.9rem !important;       
+        border-radius: 999px !important;   
+        font-weight: 600 !important;       
+        min-width: 110px;                
+        text-align: center;               
+    }
+
+    /* Переопределяем стандартный padding у btn-primary, который ломал размер */
+    .navbar .btn-primary {
+        padding: 0.5rem 1.5rem !important; 
+    }
+
+    .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        box-shadow: 0 8px 24px rgba(107, 62, 46, 0.06);
+    }
+
+    .card-title, h1, h2, h3, h5 {
+        color: #523726;
+    }
+
+    /* Меняем цвет заголовка только здесь */
+    h1.display-5 {
+        font-family: 'Jost', cursive, sans-serif !important;
+        color: #523726 !important; /* Ваш цвет (например, темно-красный) */
+    }
+    
+    /* Меняем цвет текста (там, где класс text-muted) */
+    .text-muted {
+        font-family: 'Jost', cursive, sans-serif !important;
+        color: #5a4a40 !important; /* Ваш цвет */
+    }
+
+    .text-muted {
+        color: var(--muted) !important;
+    }
+
+    .badge-paid {
+        background-color: #5a9e6f;
+    }
+
+    .badge-unpaid {
+        background-color: #8C3524;
+
+    }
+
+    .alert {
+        border-radius: 14px;
+        border: none;
+    }
+
+    .form-control, .form-select {
+        border-radius: 12px;
+        border-color: var(--border);
+        background: #fff;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: var(--orange);
+        box-shadow: 0 0 0 0.2rem rgba(232, 122, 58, 0.15);
+    }
+
+    .list-group-item {
+        background: transparent;
+        border-color: var(--border);
+    }
+
+    main.container {
+        max-width: 980px;
+    }
+
+   
+    .hero-panel {
+        background: #FFECCE;
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 2.5rem;
+    }
+
+    /* Цвет текста и рамки кнопки "Войти" */
+    .navbar .btn-outline-light {
+        font-family: 'Jost', cursive, sans-serif !important;
+        color: #FFECCE !important;        /* Цвет текста (сейчас белый) */
+        border-color: #FFECCE !important; /* Цвет рамки (сейчас белый) */
+    }
+
+    /* Цвет при наведении на кнопку "Войти" */
+    .navbar .btn-outline-light:hover {
+        background-color: #FFECCE !important; /* Заливка при наведении */
+        color: #523726 !important;            /* Цвет текста при наведении */
+        border-color: #FFECCE !important;
+    }
+
+
+    /* Цвет текста и рамки кнопки "Регистрации" */
+    .navbar .btn-primary {
+        font-family: 'Jost', cursive, sans-serif !important;
+        color: #523726 !important;        
+        border-color: #523726 !important; 
+        background-color: #C4DADF !important;
+    }
+
+    /* Цвет при наведении на кнопку "Регистрации" */
+    .navbar .btn-primary:hover {
+        background-color: #A6C3C9 !important; /* Заливка при наведении */
+        color: #523726 !important;            /* Цвет текста при наведении */
+        border-color: #A6C3C9 !important;
+    }
+
+    /* цвет кнопки "Отметить оплату" */
+.btn-outline-success {
+    color: #6b3e2e !important;        /* Цвет текста (например, ваш коричневый) */
+    border-color: #6b3e2e !important; /* Цвет обводки */
+}
+.btn-outline-success:hover {
+    background-color: #6b3e2e !important; /* Фон при наведении */
+    color: #fff !important;               /* Текст при наведении */
+    border-color: #6b3e2e !important;
+}
+
+/* цвет кнопки "Подробнее" */
+.btn-outline-primary {
+    color: #523726 !important;        /* Цвет текста */
+    border-color: #523726 !important; /* Цвет обводки */
+}
+.btn-outline-primary:hover {
+    background-color: #523726 !important; /* Фон при наведении */
+    color: #fff !important;               /* Текст при наведении */
+    border-color: #523726 !important;
+}
+
+a {
+    color: #523726; /* начальный цвет */
+    text-decoration: none;
+}
+a:hover {
+    color: #8C3524; /* Цвет при наведении */
+    text-decoration: underline;
+}
+
+
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="/">StudyLink</a>
+            <div class="d-flex align-items-center gap-3">
+                {% if user %}
+                    <span class="text-white-50 small">{{ user.full_name }}</span>
+                    <a href="/logout" class="btn btn-outline-light btn-sm">Выйти</a>
+                {% else %}
+                    <a href="/login" class="btn btn-outline-light btn-sm">Войти</a>
+                    <a href="/register" class="btn btn-primary btn-sm">Регистрация</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="container pb-5">
+        {% if request.query_params.get('error') %}
+            <div class="alert alert-danger">{{ request.query_params.get('error') }}</div>
+        {% endif %}
+        {% if request.query_params.get('success') %}
+            <div class="alert alert-success">{{ request.query_params.get('success') }}</div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
