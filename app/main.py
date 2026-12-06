@@ -127,7 +127,7 @@ async def login_submit(
 async def register_page(request: Request, user=Depends(get_current_user_from_cookie)):
     if user:
         return RedirectResponse("/dashboard", status_code=303)
-    return render("register.html", request=request, user=user)
+    return render("register.html", request=request, user=user, error=None)
 
 
 @app.post("/register")
@@ -145,7 +145,19 @@ async def register_submit(
         data = UserCreate(email=email, password=password, full_name=full_name, role=role_enum)
         user = await service.register(data)
     except HTTPException as e:
-        return RedirectResponse(f"/register?error={e.detail}", status_code=303)
+        return render(
+            "register.html",
+            request=request,
+            user=None,
+            error=str(e.detail),
+        )
+    except Exception as e:
+        return render(
+            "register.html",
+            request=request,
+            user=None,
+            error=f"Ошибка: {str(e)}",
+        )
     token = service.create_token(user)
     response = RedirectResponse("/dashboard", status_code=303)
     response.set_cookie(
@@ -156,7 +168,6 @@ async def register_submit(
         samesite="lax",
     )
     return response
-
 
 @app.get("/logout")
 async def logout():
