@@ -190,8 +190,10 @@ async def pay_lesson(
     try:
         await service.mark_payment(lesson_id, user, paid=True)
     except HTTPException:
-        return RedirectResponse("/dashboard?error=Не+удалось+отметить+оплату", status_code=303)
-    return RedirectResponse("/dashboard?success=Оплата+отмечена", status_code=303)
+        return RedirectResponse(f"/lessons/{lesson_id}?error=Не+удалось+отметить+оплату",
+            status_code=303)
+    return RedirectResponse(f"/lessons/{lesson_id}?success=Оплата+отмечена",
+        status_code=303)
 
 @app.get("/lessons/new", response_class=HTMLResponse)
 async def lesson_new_page(
@@ -226,6 +228,7 @@ async def lesson_new_submit(
         return login_redirect()
     from datetime import datetime
     from app.schemas.lesson import LessonCreate
+    from urllib.parse import quote
     try:
         dt = datetime.fromisoformat(scheduled_at)
         data = LessonCreate(
@@ -238,8 +241,16 @@ async def lesson_new_submit(
         )
         service = LessonService(db)
         await service.create(user, data)
+    except HTTPException as e:
+        return RedirectResponse(
+            f"/lessons/new?error={quote(str(e.detail))}",
+            status_code=303,
+        )
     except Exception as e:
-        return RedirectResponse(f"/lessons/new?error={str(e)}", status_code=303)
+        return RedirectResponse(
+            f"/lessons/new?error={quote(str(e))}",
+            status_code=303,
+        )
     return RedirectResponse("/dashboard?success=Занятие+создано", status_code=303)
 
 @app.get("/lessons/{lesson_id}", response_class=HTMLResponse)
