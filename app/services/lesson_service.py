@@ -20,6 +20,19 @@ class LessonService:
         student = await self.db.get(User, data.student_id)
         if not student or student.role != UserRole.STUDENT:
             raise HTTPException(status_code=404, detail="Ученик не найден")
+
+        existing = await self.db.scalar(
+        select(Lesson).where(
+            Lesson.tutor_id == tutor.id,
+            Lesson.student_id == data.student_id,
+            Lesson.scheduled_at == data.scheduled_at,
+        )
+        )
+        if existing:
+            raise HTTPException(
+            status_code=400,
+            detail="Занятие с этим учеником на это же время уже существует",
+        )
         lesson = Lesson(
             tutor_id=tutor.id,
             student_id=data.student_id,
