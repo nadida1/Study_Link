@@ -9,7 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from app.core.database import engine, get_db
 from app.models import Base, User, UserRole
-from app.api import auth, lessons
+#from app.api import auth, lessons
 from app.services.reminder_service import reminder_service
 from app.services.auth_service import AuthService
 from app.services.lesson_service import LessonService
@@ -59,13 +59,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(auth.router, prefix="/api")
-app.include_router(lessons.router, prefix="/api")
+#app.include_router(auth.router, prefix="/api")
+#app.include_router(lessons.router, prefix="/api")
 app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
-
-# ---------- Helpers ----------
 
 async def get_current_user_from_cookie(request: Request, db: AsyncSession = Depends(get_db)):
     token = request.cookies.get("access_token")
